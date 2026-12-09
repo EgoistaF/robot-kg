@@ -86,7 +86,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        # В Docker база лежит в volume (см. deploy/docker/), локально — в корне проекта.
+        "NAME": os.environ.get("DJANGO_DB_PATH") or BASE_DIR / "db.sqlite3",
         "OPTIONS": {
             # IMMEDIATE: транзакция сразу берёт блокировку записи — меньше
             # ошибок «database is locked» при одновременных заказах.

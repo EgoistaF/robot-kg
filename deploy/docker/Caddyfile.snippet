@@ -1,0 +1,13 @@
+# Добавить В КОНЕЦ /home/mebel_kg/mebel-app/Caddyfile (согласовать с командой mebel),
+# затем: docker exec mebel-app-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+# Делать ТОЛЬКО после того, как A-записи robot.kg и www.robot.kg указывают на 195.38.165.181,
+# иначе Caddy не сможет получить сертификат.
+
+robot.kg {
+	encode zstd gzip
+	reverse_proxy robotkg:80
+}
+
+www.robot.kg {
+	redir https://robot.kg{uri} permanent
+}
